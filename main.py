@@ -44,16 +44,16 @@ def blink(num,delay):
         fill(0, 0, 0)
         sleep(delay)
 
-def rainbow(time):
+def rainbow(time,len):
     for t in range(time*30):
         for i in range(NUM_LEDS):
-            c = hsv((t+i)%360,100,100)
+            c = hsv((t+i*len)%360,100,100)
             strip.setPixelColor(i, c)
         strip.show()
 
 if __name__ == "__main__":
     try:
-        rainbow(10)
+        rainbow(10,20)
         print("Done")
     except KeyboardInterrupt:
         print("Stopped")
