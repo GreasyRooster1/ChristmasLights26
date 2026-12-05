@@ -46,7 +46,7 @@ def blink(num,delay):
 
 def rainbow():
     for i in range(NUM_LEDS):
-        c = Color(hsv(0,100,100))
+        c = hsv(0,100,100)
         strip.setPixelColor(i, c)
     strip.show()
 
