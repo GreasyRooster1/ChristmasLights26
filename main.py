@@ -42,7 +42,7 @@ def blink(num,delay):
 
 if __name__ == "__main__":
     try:
-        blink(10,1)
+        blink(100,1)
         off()
         print("Done")
     except KeyboardInterrupt:
