@@ -8,6 +8,7 @@ Press Ctrl+C at any time to stop; the lights turn off on exit.
 
 from time import sleep
 from rpi_ws281x import PixelStrip, Color, ws
+import colorsys
 
 NUM_LEDS = 1000
 LED_PIN = 18               # GPIO18, physical pin 12
@@ -22,6 +23,9 @@ strip = PixelStrip(NUM_LEDS, LED_PIN, LED_FREQ_HZ, LED_DMA,
                    LED_INVERT, BRIGHTNESS, LED_CHANNEL, STRIP_TYPE)
 strip.begin()
 
+def hsv(h: float, s: float, v: float) -> tuple[int, int, int]:
+    r, g, b = colorsys.hsv_to_rgb(h / 360.0, s / 100.0, v / 100.0)
+    return round(r * 255), round(g * 255), round(b * 255)
 
 def fill(r, g, b):
     c = Color(r, g, b)
@@ -40,10 +44,15 @@ def blink(num,delay):
         fill(0, 0, 0)
         sleep(delay)
 
+def rainbow():
+    for i in range(NUM_LEDS):
+        c = Color(hsv(0,100,100))
+        strip.setPixelColor(i, c)
+    strip.show()
+
 if __name__ == "__main__":
     try:
-        blink(100,1)
-        off()
+        rainbow()
         print("Done")
     except KeyboardInterrupt:
         print("Stopped")
