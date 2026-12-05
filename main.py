@@ -10,7 +10,7 @@ from time import sleep
 from rpi_ws281x import PixelStrip, Color, ws
 import colorsys
 
-NUM_LEDS = 1000
+NUM_LEDS = 500
 LED_PIN = 18               # GPIO18, physical pin 12
 LED_FREQ_HZ = 800000       # WS2811/WS2812 signal speed
 LED_DMA = 10               # DMA channel (10 is the safe default)
