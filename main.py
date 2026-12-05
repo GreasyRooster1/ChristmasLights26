@@ -53,6 +53,7 @@ def rainbow():
 if __name__ == "__main__":
     try:
         rainbow()
+        sleep(10)
         print("Done")
     except KeyboardInterrupt:
         print("Stopped")
