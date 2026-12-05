@@ -23,9 +23,9 @@ strip = PixelStrip(NUM_LEDS, LED_PIN, LED_FREQ_HZ, LED_DMA,
                    LED_INVERT, BRIGHTNESS, LED_CHANNEL, STRIP_TYPE)
 strip.begin()
 
-def hsv(h: float, s: float, v: float) -> tuple[int, int, int]:
+def hsv(h,s,v):
     r, g, b = colorsys.hsv_to_rgb(h / 360.0, s / 100.0, v / 100.0)
-    return round(r * 255), round(g * 255), round(b * 255)
+    return Color(round(r * 255), round(g * 255), round(b * 255))
 
 def fill(r, g, b):
     c = Color(r, g, b)
