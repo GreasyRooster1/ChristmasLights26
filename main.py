@@ -6,7 +6,7 @@ Data on GPIO18 (physical pin 12). Run with:  sudo python3 test_leds_py37.py
 Press Ctrl+C at any time to stop; the lights turn off on exit.
 """
 
-import time
+from time import sleep
 from rpi_ws281x import PixelStrip, Color, ws
 
 NUM_LEDS = 1000
@@ -33,11 +33,16 @@ def fill(r, g, b):
 def off():
     fill(0, 0, 0)
 
+def blink(num,delay):
+    for i in range(num):
+        fill(255,255,255)
+        sleep(delay)
+        fill(0, 0, 0)
+        sleep(delay)
 
 if __name__ == "__main__":
     try:
-        fill(255,255,255)
-        time.sleep(5)
+        blink(10,1)
         off()
         print("Done")
     except KeyboardInterrupt:
