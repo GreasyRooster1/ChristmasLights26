@@ -53,7 +53,7 @@ def rainbow(time,len,speed):
 
 if __name__ == "__main__":
     try:
-        rainbow(10,20,4)
+        rainbow(100,20,4)
         print("Done")
     except KeyboardInterrupt:
         print("Stopped")
