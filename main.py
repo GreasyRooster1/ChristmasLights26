@@ -27,16 +27,18 @@ def fill(r, g, b):
     c = Color(r, g, b)
     for i in range(NUM_LEDS):
         strip.setPixelColor(i, c)
+    strip.show()
 
 
 def off():
     fill(0, 0, 0)
-    strip.show()
 
 
 if __name__ == "__main__":
     try:
-        fill(255,255,255);
+        fill(255,255,255)
+        time.sleep(5)
+        off()
         print("Done")
     except KeyboardInterrupt:
         print("Stopped")
