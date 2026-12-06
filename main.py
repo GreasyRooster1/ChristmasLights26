@@ -9,6 +9,7 @@ Press Ctrl+C at any time to stop; the lights turn off on exit.
 from time import sleep
 from rpi_ws281x import PixelStrip, Color, ws
 import colorsys
+from http.server import BaseHTTPRequestHandler, HTTPServer
 
 NUM_LEDS = 1000
 LED_PIN = 18               # GPIO18, physical pin 12
@@ -22,6 +23,14 @@ STRIP_TYPE = ws.WS2811_STRIP_GRB   # if red shows as green, change to ws.WS2811_
 strip = PixelStrip(NUM_LEDS, LED_PIN, LED_FREQ_HZ, LED_DMA,
                    LED_INVERT, BRIGHTNESS, LED_CHANNEL, STRIP_TYPE)
 strip.begin()
+
+
+class SimpleHandler(BaseHTTPRequestHandler):
+    def do_GET(self):
+        self.send_response(200)
+        self.send_header("Content-type", "text/html")
+        self.end_headers()
+        self.wfile.write(b"<h1>Hello from Python!</h1>")
 
 def hsv(h,s,v):
     r, g, b = colorsys.hsv_to_rgb(h / 360.0, s / 100.0, v / 100.0)
@@ -52,6 +61,9 @@ def rainbow(time,len,speed):
         strip.show()
 
 if __name__ == "__main__":
+    server = HTTPServer(("127.0.0.1", 8080), SimpleHandler)
+    print("Serving on http://127.0.0.1:8080")
+    server.serve_forever()
     try:
         rainbow(100,20,4)
         print("Done")
