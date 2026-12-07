@@ -24,6 +24,12 @@
   </label>
 
   <p id="status"></p>
+
+  <label>
+      Select Light
+    <input type="number" id="light-id" min="0" max="1000" value="13" oninput="send({brightness:this.value})">
+  </label>
+
 <script>
   function send(params) {
     fetch('/set?' + new URLSearchParams(params))
