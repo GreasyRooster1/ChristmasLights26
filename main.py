@@ -6,9 +6,13 @@ Data on GPIO18 (physical pin 12). Run with:  sudo python3 test_leds_py37.py
 Press Ctrl+C at any time to stop; the lights turn off on exit.
 """
 
+import json
+import threading
 from time import sleep
 from rpi_ws281x import PixelStrip, Color, ws
 import colorsys
+from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
+from urllib.parse import urlparse, parse_qs
 
 NUM_LEDS = 1000
 LED_PIN = 18               # GPIO18, physical pin 12
@@ -18,10 +22,57 @@ LED_INVERT = False         # True only if using an inverting level shifter
 LED_CHANNEL = 0            # channel 0 for GPIO18
 BRIGHTNESS = 7            # 0-255; 13 is about 5%. Raise after checking power and wire warmth
 STRIP_TYPE = ws.WS2811_STRIP_GRB   # if red shows as green, change to ws.WS2811_STRIP_RGB
+PORT = 8080
+
+state = {"mode": "solid", "color": [255, 120, 30], "brightness": 13, "frameCount":0}
+lock = threading.Lock()
+running = True
 
 strip = PixelStrip(NUM_LEDS, LED_PIN, LED_FREQ_HZ, LED_DMA,
                    LED_INVERT, BRIGHTNESS, LED_CHANNEL, STRIP_TYPE)
 strip.begin()
+
+
+class Handler(BaseHTTPRequestHandler):
+    def send_body(self, code, body, content_type):
+        data = body.encode()
+        self.send_response(code)
+        self.send_header("Content-Type", content_type)
+        self.send_header("Content-Length", str(len(data)))
+        self.end_headers()
+        self.wfile.write(data)
+
+    def do_GET(self):
+        url = urlparse(self.path)
+        q = parse_qs(url.query)
+
+        if url.path == "/":
+            with open("index.html", "r", encoding="utf-8") as file:
+                self.send_body(200, file.read(), "text/html; charset=utf-8")
+        elif url.path == "/set":
+            with lock:
+                if q.get("mode", [""])[0] in ("solid", "rainbow", "off"):
+                    state["mode"] = q["mode"][0]
+                if "color" in q:
+                    try:
+                        h = q["color"][0].lstrip("#")
+                        state["color"] = [int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16)]
+                    except (ValueError, IndexError):
+                        pass
+                if "brightness" in q:
+                    try:
+                        b = int(q["brightness"][0])
+                        state["brightness"] = max(0, min(MAX_BRIGHTNESS, b))
+                    except ValueError:
+                        pass
+                reply = json.dumps(state)
+            self.send_body(200, reply, "application/json")
+
+        else:
+            self.send_body(404, "not found", "text/plain")
+
+    def log_message(self, *args):
+        pass  # keep the terminal quiet
 
 def hsv(h,s,v):
     r, g, b = colorsys.hsv_to_rgb(h / 360.0, s / 100.0, v / 100.0)
@@ -51,11 +102,41 @@ def rainbow(time,len,speed):
             strip.setPixelColor(i, c)
         strip.show()
 
+def led_loop():
+    while running:
+        with lock:
+            mode = state["mode"]
+            r, g, b = state["color"]
+            bright = state["brightness"]
+            state["frameCount"] += 1
+            frameCount = state["frameCount"]
+
+        strip.setBrightness(bright)
+        if mode == "off":
+            fill(Color(0, 0, 0))
+        elif mode == "solid":
+            fill(Color(r, g, b))
+        elif mode == "rainbow":
+            for i in range(NUM_LEDS):
+                c = hsv((frameCount * 4 + i * 5) % 360, 100, 100)
+                strip.setPixelColor(i, c)
+        strip.show()
+
+        sleep(0.03 if mode == "rainbow" else 0.1)
+
 if __name__ == "__main__":
+    led_thread = threading.Thread(target=led_loop, daemon=True)
+    led_thread.start()
+
+    server = ThreadingHTTPServer(("0.0.0.0", PORT), Handler)
+    print("Serving on port {} - open http://<pi-ip>:{} on your phone".format(PORT, PORT))
     try:
-        rainbow(100,20,4)
-        print("Done")
+        server.serve_forever()
     except KeyboardInterrupt:
-        print("Stopped")
+        print("Stopping")
     finally:
-        off()
+        running = False
+        led_thread.join(timeout=1)
+        fill(Color(0, 0, 0))
+        strip.show()
+        server.server_close()
