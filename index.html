@@ -13,10 +13,16 @@
   <button onclick="send({mode:'solid'})">Solid</button>
   <button onclick="send({mode:'rainbow'})">Rainbow</button>
   <button onclick="send({mode:'off'})">Off</button>
-  <label>Color <input type="color" id="color" value="#ff781e"
-    oninput="send({mode:'solid', color:this.value.slice(1)})"></label>
-  <label>Brightness <input type="range" id="bright" min="0" max="__MAX__" value="13"
-    oninput="send({brightness:this.value})"></label>
+
+  <label>
+      Color <input type="color" id="color" value="#ff781e" oninput="send({mode:'solid', color:this.value.slice(1)})">
+  </label>
+
+  <label>
+      Brightness
+    <input type="range" id="bright" min="0" max="255" value="13" oninput="send({brightness:this.value})">
+  </label>
+
   <p id="status"></p>
 <script>
   function send(params) {
