@@ -52,7 +52,7 @@ class Handler(BaseHTTPRequestHandler):
                 self.send_body(200, file.read(), "text/html; charset=utf-8")
         elif url.path == "/set":
             with lock:
-                if q.get("mode", [""])[0] in ("solid", "rainbow", "off"):
+                if q.get("mode", [""])[0] in ("solid", "rainbow", "off","single"):
                     state["mode"] = q["mode"][0]
                 if "color" in q:
                     try:
