@@ -37,7 +37,7 @@
   function send(params) {
     fetch('/set?' + new URLSearchParams(params))
       .then(r => r.json())
-      .then(s => document.getElementById('status').textContent = s)
+      .then(s => document.getElementById('status').textContent = JSON.stringify(s, null, 2))
   }
 </script>
 </body></html>
