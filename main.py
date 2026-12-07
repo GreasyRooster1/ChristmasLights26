@@ -138,6 +138,6 @@ if __name__ == "__main__":
     finally:
         running = False
         led_thread.join(timeout=1)
-        fill(Color(0, 0, 0))
+        off()
         strip.show()
         server.server_close()
