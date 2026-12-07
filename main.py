@@ -21,7 +21,7 @@ LED_DMA = 10               # DMA channel (10 is the safe default)
 LED_INVERT = False         # True only if using an inverting level shifter
 LED_CHANNEL = 0            # channel 0 for GPIO18
 BRIGHTNESS = 7            # 0-255; 13 is about 5%. Raise after checking power and wire warmth
-MAX_BRIGHTNESS = 13 #255
+MAX_BRIGHTNESS = 255 #255
 STRIP_TYPE = ws.WS2811_STRIP_GRB   # if red shows as green, change to ws.WS2811_STRIP_RGB
 PORT = 8080
 
