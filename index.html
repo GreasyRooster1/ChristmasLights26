@@ -5,13 +5,14 @@
   body { font-family: system-ui, sans-serif; max-width: 420px; margin: 24px auto; padding: 0 16px; }
   button { font-size: 18px; padding: 10px 16px; margin: 4px 4px 4px 0; }
   input[type=range] { width: 100%; }
-  input[type=color] { width: 80px; height: 48px; }
+  input[type=color] { width: 48px; height: 48px; }
   label { display: block; margin-top: 18px; }
 </style></head>
 <body>
   <h2>Lights</h2>
   <button onclick="send({mode:'solid'})">Solid</button>
   <button onclick="send({mode:'rainbow'})">Rainbow</button>
+  <button onclick="send({mode:'single'})">Single</button>
   <button onclick="send({mode:'off'})">Off</button>
 
   <label>
@@ -23,12 +24,14 @@
     <input type="range" id="bright" min="0" max="255" value="13" oninput="send({brightness:this.value})">
   </label>
 
-  <p id="status"></p>
-
   <label>
       Select Light
     <input type="number" id="light-id" min="0" max="1000" value="13" oninput="send({brightness:this.value})">
   </label>
+
+
+  <hr>
+  <p id="status"></p>
 
 <script>
   function send(params) {

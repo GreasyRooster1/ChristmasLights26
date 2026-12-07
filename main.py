@@ -25,7 +25,7 @@ MAX_BRIGHTNESS = 255 #255
 STRIP_TYPE = ws.WS2811_STRIP_GRB   # if red shows as green, change to ws.WS2811_STRIP_RGB
 PORT = 8080
 
-state = {"mode": "solid", "color": [255, 120, 30], "brightness": BRIGHTNESS, "frameCount":0}
+state = {"mode": "solid", "color": [255, 120, 30], "brightness": BRIGHTNESS, "frameCount":0, "selectedLight":0}
 lock = threading.Lock()
 running = True
 
@@ -111,6 +111,7 @@ def led_loop():
             bright = state["brightness"]
             state["frameCount"] += 1
             frameCount = state["frameCount"]
+            selectedLight = state["selectedLight"]
 
         strip.setBrightness(bright)
         if mode == "off":
@@ -121,6 +122,8 @@ def led_loop():
             for i in range(NUM_LEDS):
                 c = hsv((frameCount * 4 + i * 10) % 360, 100, 100)
                 strip.setPixelColor(i, c)
+        elif mode == "single":
+            strip.setPixelColor(selectedLight, hsv(frameCount%360, 100, 100))
         strip.show()
 
         sleep(0.03 if mode == "rainbow" else 0.1)
