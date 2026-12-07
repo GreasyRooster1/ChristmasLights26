@@ -66,6 +66,12 @@ class Handler(BaseHTTPRequestHandler):
                         state["brightness"] = max(0, min(MAX_BRIGHTNESS, b))
                     except ValueError:
                         pass
+                if "selectedLight" in q:
+                    try:
+                        s = int(q["selectedLight"][0])
+                        state["selectedLight"] = max(0, min(NUM_LEDS, s))
+                    except ValueError:
+                        pass
                 reply = json.dumps(state)
             self.send_body(200, reply, "application/json")
 
