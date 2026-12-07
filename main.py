@@ -123,7 +123,7 @@ def led_loop():
                 c = hsv((frameCount * 4 + i * 10) % 360, 100, 100)
                 strip.setPixelColor(i, c)
         elif mode == "single":
-            strip.setPixelColor(selectedLight, hsv(frameCount%360, 100, 100))
+            strip.setPixelColor(selectedLight, hsv((frameCount*10)%360, 100, 100))
         strip.show()
 
         sleep(0.03 if mode == "rainbow" else 0.1)
