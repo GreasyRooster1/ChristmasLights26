@@ -113,9 +113,9 @@ def led_loop():
 
         strip.setBrightness(bright)
         if mode == "off":
-            fill(Color(0, 0, 0))
+            fill(0, 0, 0)
         elif mode == "solid":
-            fill(Color(r, g, b))
+            fill(r, g, b)
         elif mode == "rainbow":
             for i in range(NUM_LEDS):
                 c = hsv((frameCount * 4 + i * 5) % 360, 100, 100)
