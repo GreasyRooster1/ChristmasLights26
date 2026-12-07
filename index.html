@@ -26,7 +26,7 @@
 
   <label>
       Select Light
-    <input type="number" id="light-id" min="0" max="1000" value="13" oninput="send({brightness:this.value})">
+    <input type="number" id="light-id" min="0" max="1000" value="13" oninput="send({selectedLight:this.value})">
   </label>
 
 
@@ -37,8 +37,7 @@
   function send(params) {
     fetch('/set?' + new URLSearchParams(params))
       .then(r => r.json())
-      .then(s => document.getElementById('status').textContent =
-        'Mode: ' + s.mode + ' | Brightness: ' + s.brightness);
+      .then(s => document.getElementById('status').textContent = r
   }
 </script>
 </body></html>
