@@ -34,6 +34,9 @@
     <input type="number" id="light-id" min="0" max="997" value="13" oninput="send({selectedLight:this.value})">
   </label>
 
+  <div id="parent">
+
+  </div>
 
   <hr>
   <pre id="status"></pre>
@@ -41,7 +44,7 @@
 <script>
   let state = null;
   function setup(){
-    createCanvas(500,500)
+    createCanvas(500,500).parent("parent")
     noStroke();
   }
 
