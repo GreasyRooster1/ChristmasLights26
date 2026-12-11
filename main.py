@@ -107,6 +107,17 @@ class Handler(BaseHTTPRequestHandler):
             keys = shaders.keys()
             reply = json.dumps({"keys":list(keys)})
             self.send_body(200, reply, "application/json")
+        elif url.path == "/save_pos":
+            with open("pos.json", "w", encoding="utf-8") as f:
+                json.dump(state["lightPositions"], f, indent=4)
+            reply = json.dumps(state)
+            self.send_body(200, reply, "application/json")
+        elif url.path == "/load_pos":
+            with open("pos.json", "r", encoding="utf-8") as f:
+                loaded_data = json.load(f)
+            state["lightPositions"] = loaded_data
+            reply = json.dumps(state)
+            self.send_body(200, reply, "application/json")
         else:
             self.send_body(404, "not found", "text/plain")
 
