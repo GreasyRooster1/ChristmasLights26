@@ -18,6 +18,7 @@
   <button onclick="send({mode:'rainbow'})">Rainbow</button>
   <button onclick="send({mode:'single'})">Single</button>
   <button onclick="send({mode:'pos_test'})">UV</button>
+  <button onclick="send({mode:'shader'})">Shader</button>
   <button onclick="send({mode:'off'})">Off</button>
 
   <div id="shaders">
@@ -53,7 +54,7 @@
       .then(r => r.json())
       .then(s => {
         for(let shader of s.keys){
-          document.getElementById("shaders").insertAdjacentHTML("beforeend", `<button onclick="send({shader:'${shader}'})">${shader}</button>>`)
+          document.getElementById("shaders").insertAdjacentHTML("beforeend", `<button onclick="send({shader:'${shader}'})">${shader}</button>`)
         }
       })
     noStroke();
