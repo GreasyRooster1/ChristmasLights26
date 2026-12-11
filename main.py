@@ -25,7 +25,7 @@ state = {
     "brightness": BRIGHTNESS,
     "frameCount":0,
     "selectedLight":0,
-    "lightPositions":[[0,0]*NUM_LEDS]
+    "lightPositions":[[0,0]]*NUM_LEDS
 }
 lock = threading.Lock()
 running = True
