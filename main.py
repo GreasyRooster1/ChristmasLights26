@@ -161,7 +161,6 @@ def led_loop():
         elif mode == "pos_test":
             for i in range(NUM_LEDS):
                 strip.setPixelColor(i, Color(lightPositions[i][0]*255, lightPositions[i][1]*255, 0))
-            strip.setPixelColor(selectedLight, hsv((frameCount * 10) % 360, 100, 100))
         strip.show()
 
         sleep(0.03 if mode == "rainbow" else 0.1)
