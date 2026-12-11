@@ -20,6 +20,10 @@
   <button onclick="send({mode:'pos_test'})">UV</button>
   <button onclick="send({mode:'off'})">Off</button>
 
+  <div id="shaders">
+
+  </div>
+
   <label>
       Color <input type="color" id="color" value="#ff781e" oninput="send({mode:'solid', color:this.value.slice(1)})">
   </label>
@@ -45,6 +49,13 @@
   let state = null;
   function setup(){
     createCanvas(500,500).parent("parent")
+    fetch('/get_shaders')
+      .then(r => r.json())
+      .then(s => {
+        for(let shader of s.keys){
+          document.getElementById("shaders").insertAdjacentHTML("beforeend", `<button onclick="send({shader:'${shader}'})">${shader}</button>>`)
+        }
+      })
     noStroke();
   }
 

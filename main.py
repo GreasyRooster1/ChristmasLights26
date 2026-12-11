@@ -8,6 +8,8 @@ import colorsys
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 from urllib.parse import urlparse, parse_qs
 
+from shaders import shaders
+
 NUM_LEDS = 998
 LED_PIN = 18               # GPIO18, physical pin 12
 LED_FREQ_HZ = 800000       # WS2811/WS2812 signal speed
@@ -25,10 +27,11 @@ state = {
     "brightness": BRIGHTNESS,
     "frameCount":0,
     "selectedLight":0,
-    "lightPositions":[[0,0]]*NUM_LEDS
+    "lightPositions":[[0,0]]*NUM_LEDS,
+    "shader":"candy_cane"
 }
 
-modes = ["solid", "rainbow", "off","single","pos_test"]
+modes = ["solid", "rainbow", "off","single","pos_test","shader"]
 
 lock = threading.Lock()
 running = True
@@ -100,6 +103,10 @@ class Handler(BaseHTTPRequestHandler):
             state["lightPositions"][i] = [x,y]
             reply = json.dumps(state)
             self.send_body(200, reply, "application/json")
+        elif url.path == "/get_shaders":
+            keys = shaders.keys()
+            reply = json.dumps({"keys":keys})
+            self.send_body(200, reply, "application/json")
         else:
             self.send_body(404, "not found", "text/plain")
 
@@ -138,6 +145,7 @@ def led_loop():
     while running:
         with lock:
             lightPositions = state["lightPositions"]
+            shader = state["shader"]
             mode = state["mode"]
             r, g, b = state["color"]
             bright = state["brightness"]
@@ -161,6 +169,12 @@ def led_loop():
         elif mode == "pos_test":
             for i in range(NUM_LEDS):
                 strip.setPixelColor(i, Color(round(lightPositions[i][0]*255), round(lightPositions[i][1]*255),0))
+        elif mode == "shader":
+            for i in range(NUM_LEDS):
+                x = lightPositions[i][0]
+                y = lightPositions[i][1]
+                frag_color = shaders[shader](x,y,frameCount)
+                strip.setPixelColor(i,frag_color)
         strip.show()
 
         sleep(0.03 if mode == "rainbow" else 0.1)
