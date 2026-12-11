@@ -27,6 +27,9 @@ state = {
     "selectedLight":0,
     "lightPositions":[[0,0]]*NUM_LEDS
 }
+
+modes = ["solid", "rainbow", "off","single","pos_test"]
+
 lock = threading.Lock()
 running = True
 
@@ -53,7 +56,7 @@ class Handler(BaseHTTPRequestHandler):
                 self.send_body(200, file.read(), "text/html; charset=utf-8")
         elif url.path == "/set":
             with lock:
-                if q.get("mode", [""])[0] in ("solid", "rainbow", "off","single"):
+                if q.get("mode", [""])[0] in modes:
                     state["mode"] = q["mode"][0]
                 if "color" in q:
                     try:
@@ -113,6 +116,7 @@ def rainbow(time,len,speed):
 def led_loop():
     while running:
         with lock:
+            lightPositions = state["lightPositions"]
             mode = state["mode"]
             r, g, b = state["color"]
             bright = state["brightness"]
@@ -133,6 +137,10 @@ def led_loop():
             for i in range(NUM_LEDS):
                 strip.setPixelColor(i, Color(0,0,0))
             strip.setPixelColor(selectedLight, hsv((frameCount*10)%360, 100, 100))
+        elif mode == "pos_test":
+            for i in range(NUM_LEDS):
+                strip.setPixelColor(i, Color(lightPositions[i][0], lightPositions[i][1], 0))
+            strip.setPixelColor(selectedLight, hsv((frameCount * 10) % 360, 100, 100))
         strip.show()
 
         sleep(0.03 if mode == "rainbow" else 0.1)
