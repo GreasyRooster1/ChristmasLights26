@@ -81,5 +81,15 @@
         document.getElementById('status').textContent = JSON.stringify(s, null, 2)
       })
   }
+
+  function moveLight(params) {
+
+    fetch('/move?' + new URLSearchParams(params))
+      .then(r => r.json())
+      .then(s => {
+        state = s;
+        document.getElementById('status').textContent = JSON.stringify(s, null, 2)
+      })
+  }
 </script>
 </body></html>

@@ -98,6 +98,8 @@ class Handler(BaseHTTPRequestHandler):
                 except (ValueError, IndexError):
                     pass
             state["lightPositions"][i] = [x,y]
+            reply = json.dumps(state)
+            self.send_body(200, reply, "application/json")
         else:
             self.send_body(404, "not found", "text/plain")
 
