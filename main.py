@@ -105,7 +105,7 @@ class Handler(BaseHTTPRequestHandler):
             self.send_body(200, reply, "application/json")
         elif url.path == "/get_shaders":
             keys = shaders.keys()
-            reply = json.dumps({"keys":keys})
+            reply = json.dumps({"keys":list(keys)})
             self.send_body(200, reply, "application/json")
         else:
             self.send_body(404, "not found", "text/plain")
