@@ -78,7 +78,26 @@ class Handler(BaseHTTPRequestHandler):
                         pass
                 reply = json.dumps(state)
             self.send_body(200, reply, "application/json")
-
+        elif url.path == "/move":
+            x=0
+            y=0
+            i=0
+            if "i" in q:
+                try:
+                    i= q["i"][0]
+                except (ValueError, IndexError):
+                    pass
+            if "x" in q:
+                try:
+                    x = q["x"][0]
+                except (ValueError, IndexError):
+                    pass
+            if "y" in q:
+                try:
+                    y = q["y"][0]
+                except (ValueError, IndexError):
+                    pass
+            state["lightPositions"][i] = [x,y]
         else:
             self.send_body(404, "not found", "text/plain")
 
