@@ -31,7 +31,7 @@
 
   <label>
       Select Light
-    <input type="number" id="light-id" min="0" max="1000" value="13" oninput="send({selectedLight:this.value})">
+    <input type="number" id="light-id" min="0" max="997" value="13" oninput="send({selectedLight:this.value})">
   </label>
 
 
@@ -39,19 +39,28 @@
   <pre id="status"></pre>
 
 <script>
-  function send(params) {
-    fetch('/set?' + new URLSearchParams(params))
-      .then(r => r.json())
-      .then(s => document.getElementById('status').textContent = JSON.stringify(s, null, 2))
-  }
-</script>
-
-<script>
+  let state = null;
   function setup(){
     createCanvas(500,500)
+    noStroke();
   }
+
   function draw(){
+    if(!state) return;
     background(0);
+    fill(0,0,255);
+    for(let i=0;i<998;i++){
+      ellipse(state.lightPositions[i][0]*500,state.lightPositions[i][1]*500,5,5)
+    }
+  }
+
+   function send(params) {
+    fetch('/set?' + new URLSearchParams(params))
+      .then(r => r.json())
+      .then(s => {
+        state = s;
+        document.getElementById('status').textContent = JSON.stringify(s, null, 2)
+      })
   }
 </script>
 </body></html>
