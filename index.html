@@ -69,6 +69,7 @@
       )
       state.lightPositions[state.selectedLight][0] = mouseX/500;
       state.lightPositions[state.selectedLight][1] = mouseY/500;
+      moveLight(state.selectedLight,mouseX/500, mouseY/500)
     }
   }
 
@@ -82,9 +83,9 @@
       })
   }
 
-  function moveLight(params) {
+  function moveLight(i,x,y) {
 
-    fetch('/move?' + new URLSearchParams(params))
+    fetch('/move?' + new URLSearchParams({i:i,x:x,y:y}))
       .then(r => r.json())
       .then(s => {
         state = s;
