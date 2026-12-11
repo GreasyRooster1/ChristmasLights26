@@ -64,7 +64,7 @@
   }
 
   function moveLight(){
-    if(mouseIsPressed){
+    if(mouseIsPressed&&mouseX>0&&mouseX<500&&mouseY>0&&mouseY<500){
       state.lightPositions[state.selectedLight][0] = mouseX/500;
       state.lightPositions[state.selectedLight][1] = mouseY/500;
     }
