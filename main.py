@@ -84,17 +84,17 @@ class Handler(BaseHTTPRequestHandler):
             i=0
             if "i" in q:
                 try:
-                    i= q["i"][0]
+                    i= int(q["i"][0])
                 except (ValueError, IndexError):
                     pass
             if "x" in q:
                 try:
-                    x = q["x"][0]
+                    x = float(q["x"][0])
                 except (ValueError, IndexError):
                     pass
             if "y" in q:
                 try:
-                    y = q["y"][0]
+                    y = float(q["y"][0])
                 except (ValueError, IndexError):
                     pass
             state["lightPositions"][i] = [x,y]
