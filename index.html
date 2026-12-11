@@ -51,9 +51,21 @@
   function draw(){
     if(!state) return;
     background(0);
-    fill(0,0,255);
+    fill(255,0,0);
     for(let i=0;i<998;i++){
+      if(state.selectedLight==i){
+        fill(0,255,0);
+      }else{
+        fill(255,0,0);
+      }
       ellipse(state.lightPositions[i][0]*500,state.lightPositions[i][1]*500,5,5)
+    }
+  }
+
+  function moveLight(){
+    if(mouseIsPressed){
+      state.lightPositions[state.selectedLight][0] = mouseX;
+      state.lightPositions[state.selectedLight][1] = mouseY;
     }
   }
 
