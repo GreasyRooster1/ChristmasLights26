@@ -42,7 +42,8 @@
   <div id="parent">
 
   </div>
-
+  <button onclick="save()">Save</button>
+  <button onclick="load()">Load</button>
   <hr>
   <pre id="status"></pre>
 
@@ -96,6 +97,22 @@
   function sendMove(i,x,y) {
 
     fetch('/move?' + new URLSearchParams({i:i,x:x,y:y}))
+      .then(r => r.json())
+      .then(s => {
+        state = s;
+        document.getElementById('status').textContent = JSON.stringify(s, null, 2)
+      })
+  }
+  function save() {
+    fetch('/save_pos')
+      .then(r => r.json())
+      .then(s => {
+        state = s;
+        document.getElementById('status').textContent = JSON.stringify(s, null, 2)
+      })
+  }
+  function load() {
+    fetch('/load_pos')
       .then(r => r.json())
       .then(s => {
         state = s;
