@@ -1,10 +1,4 @@
 #!/usr/bin/env python3
-"""
-Simple test for 1000 WS2812/WS2811 fairy lights on a Raspberry Pi (Pi 4 or older).
-Works on Python 3.7+. Uses the rpi_ws281x library directly (no Adafruit Blinka).
-Data on GPIO18 (physical pin 12). Run with:  sudo python3 test_leds_py37.py
-Press Ctrl+C at any time to stop; the lights turn off on exit.
-"""
 
 import json
 import threading
@@ -14,18 +8,25 @@ import colorsys
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 from urllib.parse import urlparse, parse_qs
 
-NUM_LEDS = 1000
+NUM_LEDS = 998
 LED_PIN = 18               # GPIO18, physical pin 12
 LED_FREQ_HZ = 800000       # WS2811/WS2812 signal speed
 LED_DMA = 10               # DMA channel (10 is the safe default)
 LED_INVERT = False         # True only if using an inverting level shifter
 LED_CHANNEL = 0            # channel 0 for GPIO18
-BRIGHTNESS = 7            # 0-255; 13 is about 5%. Raise after checking power and wire warmth
+BRIGHTNESS = 7
 MAX_BRIGHTNESS = 255 #255
 STRIP_TYPE = ws.WS2811_STRIP_GRB   # if red shows as green, change to ws.WS2811_STRIP_RGB
 PORT = 8080
 
-state = {"mode": "solid", "color": [255, 120, 30], "brightness": BRIGHTNESS, "frameCount":0, "selectedLight":0}
+state = {
+    "mode": "solid",
+    "color": [255, 120, 30],
+    "brightness": BRIGHTNESS,
+    "frameCount":0,
+    "selectedLight":0,
+    "lightPositions":[[0,0]*NUM_LEDS]
+}
 lock = threading.Lock()
 running = True
 
