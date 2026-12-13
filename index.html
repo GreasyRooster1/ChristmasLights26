@@ -49,7 +49,8 @@
 
 <script>
   let state = null;
-  let video;
+  let capture;
+  let facingUser = false;
   function setup(){
     createCanvas(500,500).parent("parent")
     fetch('/get_shaders')
@@ -59,16 +60,30 @@
           document.getElementById("shaders").insertAdjacentHTML("beforeend", `<button onclick="send({shader:'${shader}'})">${shader}</button>`)
         }
       })
-    video = createCapture(VIDEO);
-    video.size(640, 480);
-    video.hide();
+    startCamera()
     noStroke();
   }
+
+  function startCamera() {
+  if (capture) {
+    capture.remove();
+  }
+  const constraints = {
+    audio: false,
+    video: {
+      facingMode: facingUser ? "user" : "environment"
+    }
+  };
+  capture = createCapture(constraints);
+  capture.hide();
+}
 
   function draw(){
     if(!state) return;
     background(0);
-    image(video, 0, 0);
+    if (capture) {
+      image(capture, 0, 0, width, height);
+    }
     fill(255,0,0);
     for(let i=0;i<998;i++){
       if(state.selectedLight==i){
