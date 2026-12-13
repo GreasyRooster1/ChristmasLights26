@@ -49,6 +49,7 @@
 
 <script>
   let state = null;
+  let video;
   function setup(){
     createCanvas(500,500).parent("parent")
     fetch('/get_shaders')
@@ -58,12 +59,16 @@
           document.getElementById("shaders").insertAdjacentHTML("beforeend", `<button onclick="send({shader:'${shader}'})">${shader}</button>`)
         }
       })
+    video = createCapture(VIDEO);
+    video.size(640, 480);
+    video.hide();
     noStroke();
   }
 
   function draw(){
     if(!state) return;
     background(0);
+    image(video, 0, 0);
     fill(255,0,0);
     for(let i=0;i<998;i++){
       if(state.selectedLight==i){
