@@ -178,7 +178,7 @@ def led_loop():
         elif mode == "single":
             for i in range(NUM_LEDS):
                 strip.setPixelColor(i, Color(0,0,0))
-            strip.setPixelColor(selectedLight, hsv((frameCount*10)%360, 100, 100))
+            strip.setPixelColor(selectedLight, Color(r, g, b))
         elif mode == "pos_test":
             for i in range(NUM_LEDS):
                 strip.setPixelColor(i, Color(round(lightPositions[i][0]*255), round(lightPositions[i][1]*255),0))
@@ -190,7 +190,7 @@ def led_loop():
                 strip.setPixelColor(i,frag_color)
         strip.show()
 
-        sleep(0.03 if mode == "rainbow" else 0.1)
+        sleep(0.1)
 
 if __name__ == "__main__":
     led_thread = threading.Thread(target=led_loop, daemon=True)
