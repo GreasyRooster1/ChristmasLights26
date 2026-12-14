@@ -44,6 +44,7 @@
 
   </div>
   <button onclick="autoPositionPixel()">Auto Place Pixel</button>
+  <button onclick="autoPosAll()">Place All</button>
   <button onclick="savePos()">Save</button>
   <button onclick="loadPos()">Load</button>
   <hr>
@@ -53,6 +54,7 @@
   let state = null;
   let capture;
   let facingUser = false;
+  let maxFind = 980;
   function setup(){
     createCanvas(500,500).parent("parent")
     fetch('/get_shaders')
@@ -106,7 +108,22 @@
 
   function autoPositionPixel(){
     let pos = findPixel()
-    moveLight(pos[0],pos[1])
+    if(pos) {
+      moveLight(pos[0], pos[1])
+    }
+  }
+
+  async function autoPosAll(){
+    let positions = Array.from({ length: maxFind }, () => Array(2).fill(0));
+    for(let i=0;i<maxFind;i++){
+      await asyncSend({selectedLight:i})
+      await sleep(100);
+      let pos = findPixel()
+      if(!pos){
+        continue;
+      }
+      positions[i] = pos;
+    }
   }
 
   function findPixel(){
@@ -119,6 +136,7 @@
     const tb = targetColor[2];
 
     let minDist = Infinity, bx = 0, by = 0;
+    let found = false;
 
     for (let y = 0; y < capture.height; y++) {
       for (let x = 0; x < capture.width; x++) {
@@ -127,13 +145,20 @@
         const dg = capture.pixels[i + 1] - tg;
         const db = capture.pixels[i + 2] - tb;
         const dist = dr * dr + dg * dg + db * db;
+        if(dist<60*60){
+          continue;
+        }
 
         if (dist < minDist) {
+          found = true;
           minDist = dist;
           bx = x;
           by = y;
         }
       }
+    }
+    if(!found){
+      return null;
     }
     const canvasX = bx * width / capture.width;
     const canvasY = by * height / capture.height;
@@ -156,6 +181,15 @@
         state = s;
         document.getElementById('status').textContent = JSON.stringify(s, null, 2)
       })
+  }
+
+  async function asyncSend(params){
+    const r = fetch('/set?' + new URLSearchParams(params))
+    if(!r.ok) return;
+    const data = await r.json();
+    state = data;
+    document.getElementById('status').textContent = JSON.stringify(data, null, 2)
+    return data;
   }
 
   function sendMove(i,x,y) {
@@ -183,5 +217,6 @@
         document.getElementById('status').textContent = JSON.stringify(s, null, 2)
       })
   }
+  const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 </script>
 </body></html>
