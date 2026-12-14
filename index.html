@@ -128,7 +128,9 @@
         }
       }
     }
-    return [bx,by];
+    const canvasX = bx * width / capture.width;
+    const canvasY = by * height / capture.height;
+    return [canvasX,canvasY];
   }
 
   function moveLight(x,y){
