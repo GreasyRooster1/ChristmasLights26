@@ -42,6 +42,7 @@
   <div id="parent">
 
   </div>
+  <button onclick="autoPositionPixel()">Auto Place Pixel</button>
   <button onclick="savePos()">Save</button>
   <button onclick="loadPos()">Load</button>
   <hr>
@@ -93,14 +94,48 @@
       }
       ellipse(state.lightPositions[i][0]*500,state.lightPositions[i][1]*500,5,5)
     }
-    moveLight()
+    moveLight(mouseX,mouseY)
   }
 
-  function moveLight(){
-    if(mouseIsPressed&&mouseX>0&&mouseX<500&&mouseY>0&&mouseY<500){
-      state.lightPositions[state.selectedLight][0] = mouseX/500;
-      state.lightPositions[state.selectedLight][1] = mouseY/500;
-      sendMove(state.selectedLight,mouseX/500, mouseY/500)
+  function autoPositionPixel(){
+    let pos = findPixel()
+    moveLight(pos[0],pos[1])
+  }
+
+  function findPixel(){
+    let targetColor = state["color"]
+    capture.loadPixels();
+    if (capture.pixels.length === 0) return;
+
+    const tr = targetColor[0];
+    const tg = targetColor[1];
+    const tb = targetColor[2];
+
+    let minDist = Infinity, bx = 0, by = 0;
+
+    for (let y = 0; y < capture.height; y++) {
+      for (let x = 0; x < capture.width; x++) {
+        const i = 4 * (y * capture.width + x);
+        const dr = capture.pixels[i] - tr;
+        const dg = capture.pixels[i + 1] - tg;
+        const db = capture.pixels[i + 2] - tb;
+        const dist = dr * dr + dg * dg + db * db;
+
+        if (dist < minDist) {
+          minDist = dist;
+          bx = x;
+          by = y;
+        }
+      }
+    }
+    return [bx,by];
+  }
+
+  function moveLight(x,y){
+    if(mouseIsPressed){
+      state.lightPositions[state.selectedLight][0] = x/500;
+      state.lightPositions[state.selectedLight][1] = y/500;
+      sendMove(state.selectedLight,x/500, y/500)
     }
   }
 
