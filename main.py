@@ -63,6 +63,8 @@ class Handler(BaseHTTPRequestHandler):
             with lock:
                 if q.get("mode", [""])[0] in modes:
                     state["mode"] = q["mode"][0]
+                if q.get("shader", [""])[0] in shaders:
+                    state["shader"] = q["shader"][0]
                 if "color" in q:
                     try:
                         h = q["color"][0].lstrip("#")
