@@ -102,7 +102,7 @@ class Handler(BaseHTTPRequestHandler):
                     y = float(q["y"][0])
                 except (ValueError, IndexError):
                     pass
-            state["lightPositions"][i] = [x,y]
+            state["lightPositions"][i] = [min(max(x,0),1),min(max(y,0),1)]
             reply = json.dumps(state)
             self.send_body(200, reply, "application/json")
         elif url.path == "/get_shaders":
