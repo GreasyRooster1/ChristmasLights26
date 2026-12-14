@@ -65,18 +65,18 @@
   }
 
   function startCamera() {
-  if (capture) {
-    capture.remove();
-  }
-  const constraints = {
-    audio: false,
-    video: {
-      facingMode: facingUser ? "user" : "environment"
+    if (capture) {
+      capture.remove();
     }
-  };
-  capture = createCapture(constraints);
-  capture.hide();
-}
+    const constraints = {
+      audio: false,
+      video: {
+        facingMode: facingUser ? "user" : "environment"
+      }
+    };
+    capture = createCapture(constraints);
+    capture.hide();
+  }
 
   function draw(){
     if(!state) return;

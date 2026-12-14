@@ -7,6 +7,8 @@ from rpi_ws281x import PixelStrip, Color, ws
 import colorsys
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 from urllib.parse import urlparse, parse_qs
+import ssl
+
 
 from shaders import shaders
 
@@ -19,7 +21,7 @@ LED_CHANNEL = 0            # channel 0 for GPIO18
 BRIGHTNESS = 7
 MAX_BRIGHTNESS = 255 #255
 STRIP_TYPE = ws.WS2811_STRIP_GRB   # if red shows as green, change to ws.WS2811_STRIP_RGB
-PORT = 8080
+PORT = 8443
 
 state = {
     "mode": "solid",
@@ -195,6 +197,9 @@ if __name__ == "__main__":
     led_thread.start()
 
     server = ThreadingHTTPServer(("0.0.0.0", PORT), Handler)
+    context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+    context.load_cert_chain(certfile="cert.pem", keyfile="key.pem")
+    server.socket = context.wrap_socket(server.socket, server_side=True)
     print("Serving on port {} - open http://<pi-ip>:{} on your phone".format(PORT, PORT))
     try:
         server.serve_forever()
