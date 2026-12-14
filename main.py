@@ -190,7 +190,7 @@ def led_loop():
                 strip.setPixelColor(i,frag_color)
         strip.show()
 
-        sleep(0.1)
+        sleep(0.03 if mode == "rainbow" or mode == "shader" else 0.1)
 
 if __name__ == "__main__":
     led_thread = threading.Thread(target=led_loop, daemon=True)
