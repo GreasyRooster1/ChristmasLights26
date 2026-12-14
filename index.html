@@ -145,7 +145,7 @@
         const dg = capture.pixels[i + 1] - tg;
         const db = capture.pixels[i + 2] - tb;
         const dist = dr * dr + dg * dg + db * db;
-        if(dist<60*60){
+        if(dist>60*60){
           continue;
         }
 
