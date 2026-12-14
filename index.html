@@ -94,7 +94,9 @@
       }
       ellipse(state.lightPositions[i][0]*500,state.lightPositions[i][1]*500,5,5)
     }
-    moveLight(mouseX,mouseY)
+    if(mouseIsPressed) {
+      moveLight(mouseX, mouseY)
+    }
     stroke(0,0,255);
     noFill()
     triangle(250,0,0,500,500,500);
@@ -138,11 +140,11 @@
   }
 
   function moveLight(x,y){
-    if(mouseIsPressed){
-      state.lightPositions[state.selectedLight][0] = x/500;
-      state.lightPositions[state.selectedLight][1] = y/500;
-      sendMove(state.selectedLight,x/500, y/500)
-    }
+
+    state.lightPositions[state.selectedLight][0] = x/500;
+    state.lightPositions[state.selectedLight][1] = y/500;
+    sendMove(state.selectedLight,x/500, y/500)
+
   }
 
    function send(params) {
