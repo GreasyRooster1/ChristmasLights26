@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>preview</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.11.13/p5.min.js" integrity="sha512-b8J5nFYtXUiiPLfPrmY7MazI+vpftbpZyQX563xMG1kZJPtD9qmkTz68NQshhVHeygVUn8gJnqVypVspHlBDjA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+</head>
+<body>
+
+
+<script>
+    let splatSize = 10;
+    let splatRate = 3000;
+    let shader;
+    let Color;
+    function setup(){
+        Color = color;
+        shader = fire;
+        createCanvas(500,500);
+        noStroke();
+
+    }
+
+    function draw(){
+        background(0);
+        splat();
+        stroke(0,0,255);
+        noFill()
+        triangle(250,0,0,500,500,500);
+        noStroke()
+    }
+    function splat(){
+        randomSeed(2);
+        for(let i=0;i<splatRate;i++){
+            let x = random(0,500);
+            let y = random(0,500);
+            fill(shader(x/500,y/500,floor(frameCount/2)));
+            rect(x,y,splatSize,splatSize);
+        }
+    }
+
+    function fire(x,y,frameCount){
+        let n = pow(noise(x*2,y*2+frameCount*0.02,frameCount*0.01)+.2,2)
+        let yn = n+(y-1.1);
+        yn+=max(0,y-.7)
+        yn*=4;
+
+
+        return Color((yn+.5)*255,(yn-0.3)*255,0);
+    }
+
+    function candy_cane_frag(x,y,frameCount) {
+        let val = (((x + y) * 2.0) + 0.02 * frameCount) % 1
+        if(val > .25){
+            return Color(255, 255, 255)
+        }
+        return Color(255, 0, 0)
+    }
+</script>
+</body>
+</html>
