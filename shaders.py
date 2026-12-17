@@ -30,4 +30,5 @@ shaders = {
     "candy_cane":candy_cane_frag,
     "rainbow_y":rainbow_y_frag,
     "rainbow_diag":rainbow_diag_frag,
+    "fire":fire_frag,
 }
