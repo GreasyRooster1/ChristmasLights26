@@ -184,6 +184,8 @@ def led_loop():
             for i in range(NUM_LEDS):
                 x = lightPositions[i][0]
                 y = lightPositions[i][1]
+                if x==0 and y==0:
+                    continue
                 frag_color = shaders[shader](x,y,frameCount)
                 strip.setPixelColor(i,frag_color)
         strip.show()

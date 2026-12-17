@@ -120,6 +120,7 @@
       await sleep(100);
       let pos = findPixel()
       if(!pos){
+        pos = [0,0]
         continue;
       }
       positions[i] = pos;
@@ -146,7 +147,7 @@
         const dg = capture.pixels[i + 1] - tg;
         const db = capture.pixels[i + 2] - tb;
         const dist = dr * dr + dg * dg + db * db;
-        if(dist>240*240){
+        if(dist>120*120){
           continue;
         }
 
