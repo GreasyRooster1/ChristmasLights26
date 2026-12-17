@@ -7,4 +7,4 @@ def hsv(h,s,v):
     return Color(round(r * 255), round(g * 255), round(b * 255))
 
 def color(r,g,b):
-    return Color(round(r),round(g),round(b))
+    return Color(min(max(round(r),0),255),min(max(round(g),0),255),min(max(round(b),0),255))
