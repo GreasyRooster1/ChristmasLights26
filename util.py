@@ -11,6 +11,6 @@ def hsv(h,s,v):
 def color(r,g,b):
     return Color(min(max(round(r),0),255),min(max(round(g),0),255),min(max(round(b),0),255))
 
-def noise(x,y):
-    return (pnoise3(x, y,
+def noise(x,y,z):
+    return (pnoise3(x, y, z,
             octaves=4, persistence=0.5, lacunarity=2.0, base=0)+1)/2
