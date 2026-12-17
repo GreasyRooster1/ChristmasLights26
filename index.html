@@ -217,11 +217,11 @@
 
   }
 
-  function applyTransform(){
+  async function applyTransform(){
     for(let i=0;i<998;i++) {
       let x = state.lightPositions[i][0] * transform.scale + transform.x;
       let y = state.lightPositions[i][1] * transform.scale + transform.y;
-      sendMoveNoResponse(i, x, y);
+      await sendMoveNoResponse(i, x, y);
     }
   }
 
@@ -253,10 +253,8 @@
         document.getElementById('status').textContent = JSON.stringify(s, null, 2)
       })
   }
-  function sendMoveNoResponse(i,x,y) {
-
-    fetch('/move?' + new URLSearchParams({i:i,x:x,y:y}))
-      .then(r => r.json())
+  async function sendMoveNoResponse(i,x,y) {
+    const r = await fetch('/move?' + new URLSearchParams({i:i,x:x,y:y}))
   }
   function savePos() {
     fetch('/save_pos')
