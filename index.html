@@ -119,8 +119,8 @@
   function transformControls(){
     if(!doTransform)return;
     if(mouseIsPressed){
-      transform.x = mouseX-250;
-      transform.y = mouseY-250;
+      transform.x = (mouseX-250)/500;
+      transform.y = (mouseY-250)/500;
     }
   }
 
