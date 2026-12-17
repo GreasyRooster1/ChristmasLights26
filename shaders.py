@@ -24,7 +24,7 @@ def fire_frag(x,y,frameCount):
     yn+=max(0,y-.7)
     yn*=4
 
-    return Color((yn+.5)*255,(yn-0.3)*255,0)
+    return color((yn+.5)*255,(yn-0.3)*255,0)
 
 shaders = {
     "candy_cane":candy_cane_frag,
