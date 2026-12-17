@@ -1,8 +1,6 @@
 from rpi_ws281x import PixelStrip, Color, ws
 from util import *
 
-noise = PerlinNoise(octaves=4, seed=42)
-
 def candy_cane_frag(x,y,frameCount):
     val = (((x + y) * 2.0) + 0.02 * frameCount) % 1
     if val>.25:
