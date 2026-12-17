@@ -47,6 +47,7 @@
   <button onclick="autoPosAll()">Place All</button>
   <button onclick="savePos()">Save</button>
   <button onclick="loadPos()">Load</button>
+  <button onclick="doTransform=!doTransform">Toggle Transform</button>
   <hr>
   <pre id="status"></pre>
 
@@ -55,6 +56,12 @@
   let capture;
   let facingUser = false;
   let maxFind = 980;
+  let doTransform = false;
+  let transform = {
+    x:0,
+    y:0,
+    scale:1,
+  }
   function setup(){
     createCanvas(500,500).parent("parent")
     fetch('/get_shaders')
@@ -95,15 +102,32 @@
       }else{
         fill(255,0,0);
       }
-      ellipse(state.lightPositions[i][0]*500,state.lightPositions[i][1]*500,5,5)
+      let x = state.lightPositions[i][0]*transform.scale + transform.x;
+      let y = state.lightPositions[i][1]*transform.scale + transform.y;
+      ellipse(x*500,y*500,5,5)
     }
     // if(mouseIsPressed) {
     //   moveLight(mouseX, mouseY)
     // }
+    transformControls()
     stroke(0,0,255);
     noFill()
     triangle(250,0,0,500,500,500);
     noStroke()
+  }
+
+  function transformControls(){
+    if(!doTransform)return;
+    if(mouseIsPressed){
+      transform.x = mouseX-250;
+      transform.y = mouseY-250;
+    }
+  }
+
+  function mouseWheel(event) {
+    if(!doTransform) return;
+    transform.scale += event.delta *.001;
+    return false; // Prevents page scrolling while over the canvas
   }
 
   function autoPositionPixel(){
