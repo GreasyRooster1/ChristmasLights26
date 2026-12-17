@@ -102,8 +102,12 @@
       }else{
         fill(255,0,0);
       }
+
       let x = state.lightPositions[i][0]*transform.scale + transform.x;
       let y = state.lightPositions[i][1]*transform.scale + transform.y;
+      if(doTransform&&dist(x*500,y*500,mouseX,mouseY)<10){
+        fill(255,255,0);
+      }
       ellipse(x*500,y*500,5,5)
     }
     // if(mouseIsPressed) {
@@ -118,7 +122,7 @@
 
   function transformControls(){
     if(!doTransform)return;
-    if(mouseIsPressed){
+    if(mouseIsPressed&&mouseX>0&&mouseX<500&&mouseY<500&&mouseY>0){
       transform.x = (mouseX-250)/500;
       transform.y = (mouseY-250)/500;
     }
@@ -126,8 +130,21 @@
 
   function mouseWheel(event) {
     if(!doTransform) return;
-    transform.scale += event.delta *.001;
+    transform.scale += event.delta *.0001;
     return false; // Prevents page scrolling while over the canvas
+  }
+
+  function keyPressed(){
+    for(let i=0;i<998;i++){
+      let x = state.lightPositions[i][0]*transform.scale + transform.x;
+      let y = state.lightPositions[i][1]*transform.scale + transform.y;
+      if(doTransform&&dist(x*500,y*500,mouseX,mouseY)<10){
+        if(key=="d"){
+          state.lightPositions[i][0]=0;
+          state.lightPositions[i][1]=0;
+        }
+      }
+    }
   }
 
   function autoPositionPixel(){
