@@ -2,8 +2,6 @@ import colorsys
 from rpi_ws281x import PixelStrip, Color, ws
 from noise import pnoise3
 
-value = pnoise3(x / scale, y / scale, z,
-                octaves=4, persistence=0.5, lacunarity=2.0, base=0)
 
 
 def hsv(h,s,v):
