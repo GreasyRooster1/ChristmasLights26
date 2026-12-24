@@ -2,6 +2,7 @@
 
 import json
 import threading
+from math import sin
 from time import sleep
 from rpi_ws281x import PixelStrip, Color, ws
 import colorsys
@@ -33,7 +34,7 @@ state = {
     "shader":"candy_cane"
 }
 
-modes = ["solid", "rainbow", "off","single","pos_test","shader"]
+modes = ["solid", "rainbow", "off","single","pos_test","shader","retro","firefly"]
 
 lock = threading.Lock()
 running = True
@@ -185,9 +186,29 @@ def led_loop():
                 x = lightPositions[i][0]
                 y = lightPositions[i][1]
                 if x==0 and y==0:
+                    strip.setPixelColor(i,Color(0,0,0))
                     continue
                 frag_color = shaders[shader](x,y,frameCount)
                 strip.setPixelColor(i,frag_color)
+        elif mode == "retro":
+            for i in range(NUM_LEDS):
+                mod = i%4
+                c = Color(0,0,0)
+                if mod == 0:
+                    c = Color(255, 30, 0)
+                if mod == 1:
+                    c = Color(0, 255, 47)
+                if mod == 2:
+                    c = Color(38, 114, 255)
+                if mod == 3:
+                    c = Color(255, 226, 5)
+                strip.setPixelColor(i, c)
+        elif mode == "firefly":
+            for i in range(NUM_LEDS):
+                fireIndex = i*7727%3169/3169
+                v = max(sin(frameCount/40+fireIndex)+0.2,0)
+                c = color(166*v, 255*v, 0)
+                strip.setPixelColor(i, c)
         strip.show()
 
         sleep(0.03 if mode == "rainbow" or mode == "shader" else 0.1)

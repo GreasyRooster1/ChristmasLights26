@@ -32,17 +32,17 @@ def blue_fire_frag(x, y, frameCount):
     yn*=4
 
 
-    return Color(0,(yn-0.3)*255,(yn+.5)*255)
+    return color(0,(yn-0.3)*255,(yn+.5)*255)
 
 def peppermint_frag(x, y, frameCount):
     angle = atan2(0.5-y,0.5-x)+PI + frameCount/90
     angle*=5
     angle%=2*PI
     if pow(0.5 - x, 2)+pow(0.5 - y, 2)<0.003:
-        return Color(255,0,0)
+        return color(255,0,0)
     if angle<1.6:
-        return Color(255,0,0)
-    return Color(255,255,255)
+        return color(255,0,0)
+    return color(255,255,255)
 
 
 def rainbow_rays_frag(x,y,frameCount):
@@ -56,8 +56,8 @@ def snow_frag(x, y, frameCount):
     n = pow(noise(x*7,y*7-frameCount/100,0)+.3,10)
 
     if n<.5:
-        return Color(0,0,0)
-    return Color(n*255,n*255,n*255)
+        return color(0,0,0)
+    return color(n*255,n*255,n*255)
 
 shaders = {
     "candy_cane":candy_cane_frag,
