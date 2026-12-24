@@ -206,7 +206,7 @@ def led_loop():
         elif mode == "firefly":
             for i in range(NUM_LEDS):
                 fireIndex = i*7727%3169/3169
-                v = max(sin(frameCount/40+fireIndex)+0.2,0)
+                v = pow(max(sin(frameCount/40+fireIndex)+0.2,0),6)
                 c = color(166*v, 255*v, 0)
                 strip.setPixelColor(i, c)
         strip.show()
