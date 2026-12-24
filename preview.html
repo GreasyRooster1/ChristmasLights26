@@ -16,10 +16,10 @@
     let Color;
     function setup(){
         Color = color;
-        shader = fire;
+        shader = snow;
         createCanvas(500,500);
         noStroke();
-
+        frameRate(30)
     }
 
     function draw(){
@@ -35,9 +35,15 @@
         for(let i=0;i<splatRate;i++){
             let x = random(0,500);
             let y = random(0,500);
-            fill(shader(x/500,y/500,floor(frameCount/2)));
+            fill(shader(x/500,y/500,frameCount));
             rect(x,y,splatSize,splatSize);
         }
+    }
+    function hsv(h,s,v) {
+        colorMode(HSB)
+        let col = Color(h,s,v)
+        colorMode(RGB);
+        return col;
     }
 
     function fire(x,y,frameCount){
@@ -48,6 +54,47 @@
 
 
         return Color((yn+.5)*255,(yn-0.3)*255,0);
+    }
+
+    function blue_fire(x,y,frameCount){
+        let n = pow(noise(x*2,y*2+frameCount*0.02,frameCount*0.01)+.2,2)
+        let yn = n+(y-1.1);
+        yn+=max(0,y-.7)
+        yn*=4;
+
+
+        return Color(0,(yn-0.3)*255,(yn+.5)*255);
+    }
+
+    function peppermint(x,y,frameCount){
+        let angle = atan2(0.5-y,0.5-x)+PI + frameCount/90
+        angle*=5
+        angle%=2*PI;
+        if(pow(0.5-x,2)+pow(0.5-y,2)<0.003){
+            return Color(255,0,0)
+        }
+        if(angle<1.6){
+            return Color(255,0,0)
+        }
+        return Color(255,255,255)
+    }
+    function rainbow_rays(x,y,frameCount){
+        let angle = atan2(0.5-y,0.5-x)+PI + frameCount/40
+        angle*=3
+        angle%=2*PI;
+
+
+        return hsv(angle*(180/PI),100,100)
+    }
+
+    function snow(x,y,frameCount){
+        let n = pow(noise(x*7,y*7-frameCount/100)+.3,10)
+
+        if(n<.5){
+            return Color(0,0,0)
+        }
+
+        return Color(n*255,n*255,n*255)
     }
 
     function candy_cane_frag(x,y,frameCount) {
