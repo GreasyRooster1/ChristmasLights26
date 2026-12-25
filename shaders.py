@@ -1,4 +1,4 @@
-from math import atan2
+from math import atan2, sin
 
 from rpi_ws281x import PixelStrip, Color, ws
 from util import *
@@ -8,6 +8,7 @@ def candy_cane_frag(x,y,frameCount):
     if val>.25:
         return Color(255,255,255)
     return Color(255,0,0)
+
 
 def rainbow_y_frag(x,y,frameCount):
     val = (y*3.0 + 0.05 * frameCount) % 1
@@ -35,10 +36,10 @@ def blue_fire_frag(x, y, frameCount):
     return color(0,(yn-0.3)*255,(yn+.5)*255)
 
 def peppermint_frag(x, y, frameCount):
-    angle = atan2(0.5-y,0.5-x)+PI + frameCount/90
+    angle = atan2(0-y,0.5-x)+PI + frameCount/90
     angle*=5
     angle%=2*PI
-    if pow(0.5 - x, 2)+pow(0.5 - y, 2)<0.003:
+    if pow(0.5 - x, 2)+pow(0 - y, 2)<0.003:
         return color(255,0,0)
     if angle<1.6:
         return color(255,0,0)
@@ -46,18 +47,33 @@ def peppermint_frag(x, y, frameCount):
 
 
 def rainbow_rays_frag(x,y,frameCount):
-    angle = atan2(0.5-y,0.5-x)+PI + frameCount/40
+    angle = atan2(0-y,0.5-x)+PI + frameCount/40
     angle*=3
     angle%=2*PI
     return hsv(angle*(180/PI),100,100)
 
 
 def snow_frag(x, y, frameCount):
-    n = pow(noise(x*7,y*7-frameCount/100,0)+.3,10)
+    n = pow(noise(x*7,y*7-frameCount/100,0)+.5,10)
 
     if n<.5:
         return color(0,0,0)
     return color(n*255,n*255,n*255)
+
+def smooth_candy_cane_frag(x,y,frameCount):
+    val = (sin(((x + y) * 10.0) + 0.1 * frameCount)+1)/2
+    return Color(255, 255*val, 255*val)
+
+def lightning_frag(x,y,frameCount):
+    val = noise(x * 2, y * 5, frameCount/10)
+    d = 1-pow(abs((x)-(val)),0.2)
+    d*=d+.6
+    d*=d+.6
+    d*=d+.6
+    d*=d+.6
+    if d>0.75:
+        d+=0.3
+    return color((d-0.9)*255,(d-0.2) * 255, d * 255)
 
 shaders = {
     "candy_cane":candy_cane_frag,
@@ -68,4 +84,6 @@ shaders = {
     "peppermint":peppermint_frag,
     "rainbow_rays":rainbow_rays_frag,
     "snow":snow_frag,
+    "smooth_candy_cane":smooth_candy_cane_frag,
+    "lightning":lightning_frag,
 }

@@ -16,7 +16,7 @@
     let Color;
     function setup(){
         Color = color;
-        shader = snow;
+        shader = lightning_frag;
         createCanvas(500,500);
         noStroke();
         frameRate(30)
@@ -88,7 +88,7 @@
     }
 
     function snow(x,y,frameCount){
-        let n = pow(noise(x*7,y*7-frameCount/100)+.3,10)
+        let n = pow(noise(x*7,y*7-frameCount/100)+.5,10)
 
         if(n<.5){
             return Color(0,0,0)
@@ -103,6 +103,22 @@
             return Color(255, 255, 255)
         }
         return Color(255, 0, 0)
+    }
+    function smooth_candy_cane_frag(x,y,frameCount) {
+        let val = (sin(((x + y) * 10.0) + 0.1 * frameCount)+1)/2
+        return Color(255, 255*val, 255*val)
+    }
+    function lightning_frag(x,y,frameCount) {
+        let val = noise(x * 2, y * 5, frameCount/10)
+        let d = 1-pow(abs((x)-(val)),0.2)
+        d*=d+.6
+        d*=d+.6
+        d*=d+.6
+        d*=d+.6
+        if(d>0.75){
+            d+=0.3
+        }
+        return color((d-0.9)*255,(d-0.2) * 255, d * 255)
     }
 </script>
 </body>
