@@ -62,7 +62,7 @@ def snow_frag(x, y, frameCount):
 
 def smooth_candy_cane_frag(x,y,frameCount):
     val = (sin(((x + y) * 10.0) + 0.1 * frameCount)+1)/2
-    return Color(255, 255*val, 255*val)
+    return color(255, 255*val, 255*val)
 
 def lightning_frag(x,y,frameCount):
     val = noise(x * 2, y * 5, frameCount/10)
