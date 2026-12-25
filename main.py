@@ -195,7 +195,7 @@ def led_loop():
                 mod = i%4
                 c = Color(0,0,0)
                 if mod == 0:
-                    c = Color(255, 30, 0)
+                    c = Color(255, 4, 0)
                 if mod == 1:
                     c = Color(0, 255, 47)
                 if mod == 2:
